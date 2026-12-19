@@ -4,30 +4,25 @@ export default function Description() {
   return (
     <div className={styles.wrapper}>
       <p>
-        I&apos;m a software engineer with over two years of production experience across frontend,
-        backend, and database systems, currently pursuing a Master&apos;s in{' '}
+        I&apos;m a software engineer currently pursuing a Master&apos;s in{' '}
         <span className={styles.highlight}>Artificial Intelligence and Innovative Applications</span>{' '}
         at <span className={styles.highlight}>National Dong Hwa University</span> in Hualien, Taiwan.
-        My graduate research focuses on Information Retrieval and Retrieval-Augmented Generation
-        (RAG), bridging practical AI techniques with everyday software products.
+        My research centers on Information Retrieval and Retrieval-Augmented Generation (RAG),
+        exploring how practical AI methods can improve everyday software.
       </p>
 
       <p>
-        At <span className={styles.highlight}>PT Ganda Visi Jayatama (Concise)</span>, I started
-        part time building Node.js REST APIs and PostgreSQL schemas for a shrimp farm management
-        system before moving full time into frontend engineering, where I build real-time
-        transaction dashboards for <span className={styles.highlight}>Pertamina</span> and coordinate
-        frontend delivery with React and TypeScript. Earlier, I studied Informatics Engineering at
-        Universitas Multimedia Nusantara, assisted teaching web fundamentals as a lab assistant, and
-        interned on a React Native document-scanning app at PT Central Artificial Intelligence.
+        On the engineering side, I work across the full web stack, from responsive interfaces in{' '}
+        <span className={styles.highlight}>React</span> and{' '}
+        <span className={styles.highlight}>TypeScript</span> to backend APIs and relational
+        databases. I care most about clean architecture, reliable tooling, and turning complex
+        workflows into software that feels straightforward to use.
       </p>
 
       <p>
-        Outside of work and research, I build personal tools like{' '}
-        <span className={styles.highlight}>Bookroom</span> (an interactive pixel-art reading room),{' '}
-        <span className={styles.highlight}>PaperTrace</span> (an account-free, key-based notebook),
-        and the <span className={styles.highlight}>iVector Lab</span> academic website with a
-        walkable virtual lab.
+        In my spare time, I like building small web tools and interactive experiments to test ideas
+        in the browser. Once I get focused on a problem I find interesting, it is easy for me to
+        lose track of time working on it.
       </p>
 
       <div className={styles.eduBlock}>
