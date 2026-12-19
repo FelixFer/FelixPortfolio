@@ -5,6 +5,9 @@ import Sidebar from '@/layout/Sidebar';
 import Footer from '@/layout/Footer';
 import Pokedex from '@/features/pokedex/Pokedex';
 import CursorSpotlight from '@/components/CursorSpotlight';
+import ReadingProgress from '@/components/ReadingProgress';
+import CommandPalette from '@/components/CommandPalette';
+import { useTheme } from '@/components/ThemeProvider';
 import GoToTop from '@/layout/GoToTop';
 import MobileNav from '@/layout/MobileNav';
 
@@ -15,8 +18,10 @@ interface PortfolioShellProps {
 }
 
 export default function PortfolioShell({ children }: PortfolioShellProps) {
+  const { toggleTheme } = useTheme();
   const [activeLink, setActiveLink] = useState<string>('about');
   const [openPokedex, setOpenPokedex] = useState(false);
+  const [commandOpen, setCommandOpen] = useState(false);
   const [pokemon, setPokemon] = useState<IPokemon[]>();
 
   // Preserved Pokédex easter egg data fetch (kept as-is per user request)
@@ -48,6 +53,39 @@ export default function PortfolioShell({ children }: PortfolioShellProps) {
     fetchPokemon();
     return () => controller.abort();
   }, []);
+
+  // Global keyboard shortcuts: Ctrl/Cmd+K or / opens Command Palette; T toggles theme
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      const isTyping =
+        target?.tagName === 'INPUT' ||
+        target?.tagName === 'TEXTAREA' ||
+        target?.tagName === 'SELECT' ||
+        target?.isContentEditable;
+
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (!openPokedex) setCommandOpen((prev) => !prev);
+        return;
+      }
+
+      if (isTyping || commandOpen || openPokedex || e.ctrlKey || e.metaKey || e.altKey) {
+        return;
+      }
+
+      if (e.key === '/') {
+        e.preventDefault();
+        setCommandOpen(true);
+      } else if (e.key.toLowerCase() === 't') {
+        e.preventDefault();
+        toggleTheme();
+      }
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [commandOpen, openPokedex, toggleTheme]);
 
   // IntersectionObserver scrollspy with top/bottom & initial hash guards
   useEffect(() => {
@@ -102,21 +140,23 @@ export default function PortfolioShell({ children }: PortfolioShellProps) {
   }, []);
 
   return (
-    <div
-      id="top"
-      className="min-h-screen bg-gradient-to-br from-indigo-950 to-slate-950 text-slate-400"
-    >
+    <div id="top" className="page-canvas min-h-screen">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[70] focus:rounded-md focus:bg-teal-300 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-slate-950 focus:shadow-lg"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[70] focus:rounded-md focus:bg-[var(--accent)] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[var(--selection-text)] focus:shadow-lg"
       >
         Skip to content
       </a>
 
+      <ReadingProgress />
       <CursorSpotlight />
 
       <div className="mx-auto min-h-screen max-w-screen-xl px-6 py-10 md:px-12 md:py-16 lg:flex lg:justify-between lg:gap-12 lg:px-16 lg:py-0 xl:px-24">
-        <Sidebar activeLink={activeLink} onNameClick={() => setOpenPokedex(true)} />
+        <Sidebar
+          activeLink={activeLink}
+          onNameClick={() => setOpenPokedex(true)}
+          onOpenCommandPalette={() => setCommandOpen(true)}
+        />
 
         <div className="pt-12 pb-28 lg:w-[54%] lg:py-20">
           <main id="main-content" className="space-y-20 lg:space-y-28">
@@ -128,6 +168,7 @@ export default function PortfolioShell({ children }: PortfolioShellProps) {
 
       <GoToTop />
       <MobileNav activeLink={activeLink} />
+      <CommandPalette open={commandOpen} onClose={() => setCommandOpen(false)} />
       <Pokedex open={openPokedex} onClose={() => setOpenPokedex(false)} pokemonData={pokemon} />
     </div>
   );

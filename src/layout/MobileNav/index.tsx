@@ -19,7 +19,13 @@ export default function MobileNav({ activeLink }: MobileNavProps) {
       className="lg:hidden fixed left-1/2 -translate-x-1/2 z-40 w-[calc(100%-1.5rem)] max-w-md"
       style={{ bottom: 'max(1rem, env(safe-area-inset-bottom))' }}
     >
-      <div className="rounded-full border border-slate-700/60 bg-slate-950/90 px-2 py-1.5 shadow-[0_8px_32px_rgba(0,0,0,0.65)] backdrop-blur-xl">
+      <div
+        className="rounded-full border px-2 py-1.5 shadow-[0_8px_32px_rgba(0,0,0,0.35)] backdrop-blur-xl"
+        style={{
+          backgroundColor: 'var(--surface-nav)',
+          borderColor: 'var(--border-strong)',
+        }}
+      >
         <ul className="grid grid-cols-4 items-center gap-1">
           {NAV_LINKS.map(({ id, label, icon: Icon }) => {
             const isActive = activeLink === id;
@@ -28,11 +34,15 @@ export default function MobileNav({ activeLink }: MobileNavProps) {
                 <a
                   href={`#${id}`}
                   aria-current={isActive ? 'location' : undefined}
-                  className={`flex min-h-[44px] flex-col items-center justify-center gap-0.5 rounded-full px-2 py-1.5 text-[11px] font-semibold transition-colors duration-200 focus-ring [-webkit-tap-highlight-color:transparent] ${
+                  className="flex min-h-[44px] flex-col items-center justify-center gap-0.5 rounded-full px-2 py-1.5 text-[11px] font-semibold transition-[background-color,color,transform] duration-200 active:scale-95 focus-ring [-webkit-tap-highlight-color:transparent]"
+                  style={
                     isActive
-                      ? 'bg-teal-400/15 text-teal-300'
-                      : 'text-slate-400 hover:text-slate-200'
-                  }`}
+                      ? {
+                          backgroundColor: 'var(--accent-soft)',
+                          color: 'var(--accent-ink)',
+                        }
+                      : { color: 'var(--text-secondary)' }
+                  }
                 >
                   <Icon size={15} aria-hidden="true" className="shrink-0" />
                   <span className="leading-none">{label}</span>

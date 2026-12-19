@@ -34,10 +34,14 @@ export default function GoToTop() {
         type="button"
         onClick={scrollToTop}
         tabIndex={isVisible ? 0 : -1}
-        className="flex h-11 w-11 items-center justify-center rounded-full border border-teal-400/25 bg-slate-900 text-teal-300 shadow-lg transition-[background-color,transform] duration-200 hover:bg-teal-500/25 hover:scale-105 active:scale-95 focus-ring"
+        className="group flex h-11 w-11 items-center justify-center rounded-full border border-[var(--accent-border)] bg-[var(--surface)] text-[var(--accent-ink)] shadow-lg transition-[background-color,transform] duration-200 hover:bg-[var(--accent-soft-hover)] active:scale-95 focus-ring"
         aria-label="Back to top"
       >
-        <FaArrowUp size={18} aria-hidden="true" />
+        <FaArrowUp
+          size={17}
+          aria-hidden="true"
+          className="transition-transform duration-200 group-hover:-translate-y-0.5"
+        />
       </button>
     </div>
   );

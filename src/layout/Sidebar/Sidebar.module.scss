@@ -15,10 +15,10 @@
       bottom: -4px;
       height: 3px;
       width: 100%;
-      background: $color-teal;
+      background: var(--accent);
       transform: scaleX(0);
       transform-origin: left;
-      transition: transform $duration-std $ease-out;
+      transition: transform $duration-std var(--ease-out);
     }
 
     &:hover::after {
@@ -32,22 +32,22 @@
   align-items: center;
   gap: 0.75rem;
   padding: 0.5rem 0;
-  color: $color-text-secondary; // #94a3b8 (WCAG AA pass)
+  color: var(--text-secondary);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  transition: color $duration-std;
+  transition: color $duration-fast;
   cursor: pointer;
 
   &:hover,
   &:focus-visible,
   &.active {
-    color: $color-text-primary; // #e2e8f0
+    color: var(--text-heading);
 
     .indicator {
       width: 4rem;
-      background-color: $color-teal;
+      background-color: var(--accent);
     }
   }
 }
@@ -56,6 +56,6 @@
   display: inline-block;
   height: 1px;
   width: 2rem;
-  background-color: #64748b; // slate-500
-  transition: width $duration-std $ease-out, background-color $duration-std;
+  background-color: var(--border-strong);
+  transition: width $duration-std var(--ease-out), background-color $duration-fast;
 }
