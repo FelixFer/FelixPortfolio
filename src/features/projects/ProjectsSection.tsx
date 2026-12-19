@@ -1,21 +1,30 @@
 'use client';
 import Image from 'next/image';
+import Link from 'next/link';
 import { useState } from 'react';
+import { FaArrowRight } from 'react-icons/fa';
 import ProjectCard from './ProjectCard';
 import Modal from '@/components/Modal';
 import Carousel from '@/components/Carousel';
-import { projects } from '@/data/projects';
+import { featuredProjects } from '@/data/projects';
 
 export default function ProjectsSection() {
   const [openModalIndex, setOpenModalIndex] = useState<number | null>(null);
+  const activeProject = openModalIndex !== null ? featuredProjects[openModalIndex] : null;
 
   return (
-    <section className="lg:pt-20 scroll-mt-20" id="project">
-      <nav className="section-nav">
-        <h4 className="text-center text-slate-300 font-bold mb-8 py-2 sm:mx-10">PROJECT</h4>
-      </nav>
-      <div className="mb-20 px-5 sm:mx-10 lg:ml-0">
-        {projects.map((project, i) => (
+    <section id="projects" aria-labelledby="projects-heading" className="scroll-mt-20">
+      <div className="section-nav">
+        <h2
+          id="projects-heading"
+          className="text-sm font-bold uppercase tracking-widest text-slate-200"
+        >
+          Projects
+        </h2>
+      </div>
+
+      <div className="group/list space-y-10 lg:space-y-4">
+        {featuredProjects.map((project, i) => (
           <ProjectCard
             key={project.title}
             project={project}
@@ -24,29 +33,44 @@ export default function ProjectsSection() {
         ))}
       </div>
 
-      {projects.map((project, i) =>
-        project.slides ? (
-          <Modal
-            key={project.title}
-            open={openModalIndex === i}
-            onClose={() => setOpenModalIndex(null)}
-            width={project.modalWidth}
-          >
-            <Carousel>
-              {project.slides.map((slide, j) => (
-                // No width/height/style here — the .slide img CSS in
-                // Carousel.module.scss constrains to max 100% × 450 px,
-                // preserving aspect ratio for every image format.
-                <Image
-                  key={j}
-                  loading="lazy"
-                  src={slide}
-                  alt={`${project.title} screenshot ${j + 1}`}
-                />
-              ))}
-            </Carousel>
-          </Modal>
-        ) : null
+      <div className="mt-8 lg:px-5">
+        <Link
+          href="/archive"
+          className="group inline-flex min-h-[44px] items-center gap-2 text-base font-semibold text-slate-200 transition-colors hover:text-teal-300 focus-ring rounded"
+        >
+          <span>View Full Project Archive</span>
+          <FaArrowRight
+            aria-hidden="true"
+            size={14}
+            className="shrink-0 transition-transform duration-150 group-hover:translate-x-1"
+          />
+        </Link>
+      </div>
+
+      {activeProject?.slides && (
+        <Modal
+          key={activeProject.title}
+          open={true}
+          onClose={() => setOpenModalIndex(null)}
+          title={activeProject.title}
+          maxWidthClass={activeProject.aspect === 'portrait' ? 'max-w-md' : 'max-w-4xl'}
+        >
+          <Carousel>
+            {activeProject.slides.map((slide, j) => (
+              <Image
+                key={j}
+                src={slide.src}
+                alt={slide.alt}
+                placeholder="blur"
+                sizes={
+                  activeProject.aspect === 'portrait'
+                    ? '(max-width: 640px) 85vw, 380px'
+                    : '(max-width: 768px) 92vw, 820px'
+                }
+              />
+            ))}
+          </Carousel>
+        </Modal>
       )}
     </section>
   );
