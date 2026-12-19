@@ -51,7 +51,7 @@ export default function CursorSpotlight() {
       className="pointer-events-none fixed inset-0 z-30 hidden lg:block opacity-0 transition-opacity duration-300"
       style={{
         background:
-          'radial-gradient(600px at var(--mx, -999px) var(--my, -999px), rgba(94, 234, 212, 0.07), transparent 80%)',
+          'radial-gradient(600px at var(--mx, -999px) var(--my, -999px), var(--spotlight-color), transparent 80%)',
       }}
     />
   );

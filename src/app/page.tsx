@@ -11,7 +11,7 @@ export default function Home() {
         <div className="section-nav">
           <h2
             id="about-heading"
-            className="text-sm font-bold uppercase tracking-widest text-slate-200"
+            className="text-sm font-bold uppercase tracking-wider text-[var(--text-heading)]"
           >
             About
           </h2>

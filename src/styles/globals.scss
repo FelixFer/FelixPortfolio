@@ -5,6 +5,87 @@
 @tailwind components;
 @tailwind utilities;
 
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --canvas-from: #1e1b4b;
+  --canvas-to: #020617;
+  --surface: #0f172a;
+  --surface-elevated: rgba(30, 41, 59, 0.45);
+  --surface-hover: rgba(30, 41, 59, 0.52);
+  --surface-sticky: rgba(2, 6, 23, 0.94);
+  --surface-nav: rgba(2, 6, 23, 0.92);
+  --surface-modal-backdrop: rgba(2, 6, 23, 0.84);
+  --surface-panel-from: #1e1b4b;
+  --surface-panel-to: #020617;
+  --border: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(148, 163, 184, 0.28);
+  --border-hover: rgba(94, 234, 212, 0.35);
+  --text-heading: #f1f5f9;
+  --text-primary: #e2e8f0;
+  --text-secondary: #94a3b8;
+  --accent: #5eead4;
+  --accent-ink: #5eead4;
+  --accent-soft: rgba(45, 212, 191, 0.12);
+  --accent-soft-hover: rgba(45, 212, 191, 0.22);
+  --accent-border: rgba(94, 234, 212, 0.3);
+  --sheen-color: rgba(94, 234, 212, 0.08);
+  --spotlight-color: rgba(94, 234, 212, 0.07);
+  --top-highlight: rgba(255, 255, 255, 0.12);
+  --ring-offset: #020617;
+  --scrollbar-track: #0f172a;
+  --scrollbar-thumb: #334155;
+  --scrollbar-hover: #475569;
+  --selection-bg: #5eead4;
+  --selection-text: #0f172a;
+  --timeline-rail-start: rgba(94, 234, 212, 0.55);
+  --timeline-rail-end: rgba(100, 116, 139, 0.35);
+  --timeline-dot-muted: #475569;
+  --timeline-dot-ring: #0f172a;
+  --dot-inactive: rgba(226, 232, 240, 0.45);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --canvas-from: #eef2ff;
+  --canvas-to: #f8fafc;
+  --surface: #ffffff;
+  --surface-elevated: rgba(255, 255, 255, 0.85);
+  --surface-hover: rgba(255, 255, 255, 0.96);
+  --surface-sticky: rgba(248, 250, 252, 0.94);
+  --surface-nav: rgba(255, 255, 255, 0.94);
+  --surface-modal-backdrop: rgba(15, 23, 42, 0.65);
+  --surface-panel-from: #ffffff;
+  --surface-panel-to: #f8fafc;
+  --border: rgba(15, 23, 42, 0.12);
+  --border-strong: rgba(15, 23, 42, 0.22);
+  --border-hover: rgba(15, 118, 110, 0.38);
+  --text-heading: #0f172a;
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --accent: #0f766e;
+  --accent-ink: #115e59;
+  --accent-soft: rgba(15, 118, 110, 0.1);
+  --accent-soft-hover: rgba(15, 118, 110, 0.18);
+  --accent-border: rgba(15, 118, 110, 0.28);
+  --sheen-color: rgba(15, 118, 110, 0.08);
+  --spotlight-color: rgba(15, 118, 110, 0.06);
+  --top-highlight: rgba(255, 255, 255, 0.8);
+  --ring-offset: #f8fafc;
+  --scrollbar-track: #e2e8f0;
+  --scrollbar-thumb: #94a3b8;
+  --scrollbar-hover: #64748b;
+  --selection-bg: #0f766e;
+  --selection-text: #ffffff;
+  --timeline-rail-start: rgba(15, 118, 110, 0.55);
+  --timeline-rail-end: rgba(100, 116, 139, 0.3);
+  --timeline-dot-muted: #94a3b8;
+  --timeline-dot-ring: #f8fafc;
+  --dot-inactive: rgba(15, 23, 42, 0.52);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 @layer base {
   @media (prefers-reduced-motion: no-preference) {
     html {
@@ -13,7 +94,9 @@
   }
 
   body {
-    @apply bg-slate-950 text-slate-400 antialiased;
+    background-color: var(--canvas-to);
+    color: var(--text-secondary);
+    @apply antialiased;
   }
 
   // Restore pointer affordance across native controls after Tailwind preflight
@@ -30,23 +113,91 @@
   }
 }
 
+@keyframes gentle-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes filter-fade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @layer components {
-  // Translucent card hover surface separating interactive project cards from canvas
-  .card-hover {
-    @apply relative rounded-md transition-[background-color,box-shadow,opacity] duration-200
-           lg:p-5 lg:hover:bg-slate-800/40
-           lg:hover:shadow-[inset_0_1px_0_0_rgba(148,163,184,0.1)]
-           lg:hover:drop-shadow-lg;
+  .page-canvas {
+    background-image: linear-gradient(to bottom right, var(--canvas-from), var(--canvas-to));
+    color: var(--text-secondary);
+    transition: background-color 240ms ease, color 240ms ease;
   }
 
-  // Solid sticky heading on mobile; visually hidden on desktop to preserve <main> h2 outline
+  // Interactive card with localized pointer sheen; inner children carry lift to prevent edge flicker
+  .card-hover {
+    position: relative;
+    border-radius: 0.75rem;
+    border: 1px solid transparent;
+    transition: background-color 220ms var(--ease-out), border-color 220ms var(--ease-out),
+      box-shadow 220ms var(--ease-out), opacity 220ms var(--ease-out);
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      opacity: 0;
+      pointer-events: none;
+      background: radial-gradient(
+        360px circle at var(--cx, 50%) var(--cy, 50%),
+        var(--sheen-color),
+        transparent 70%
+      );
+      transition: opacity 250ms ease;
+    }
+
+    @media (min-width: 1024px) {
+      padding: 1.25rem;
+
+      &:hover {
+        background-color: var(--surface-hover);
+        border-color: var(--border);
+        box-shadow: inset 0 1px 0 0 var(--top-highlight);
+      }
+
+      &:hover::before {
+        opacity: 1;
+      }
+    }
+  }
+
   .section-nav {
-    @apply sticky top-0 z-20 -mx-6 mb-6 bg-slate-950/95 px-6 py-4
-           border-b border-slate-800/70 md:-mx-12 md:px-12 lg:sr-only;
+    @apply sticky top-0 z-20 -mx-6 mb-6 px-6 py-4 md:-mx-12 md:px-12 lg:sr-only;
+    background-color: var(--surface-sticky);
+    border-bottom: 1px solid var(--border);
   }
 
   .focus-ring {
-    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-300
-           focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950;
+    &:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+  }
+
+  .stagger-enter {
+    animation: gentle-rise 450ms var(--ease-out) both;
+  }
+
+  .filter-enter {
+    animation: filter-fade 240ms var(--ease-out) both;
   }
 }
