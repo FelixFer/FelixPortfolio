@@ -1,41 +1,54 @@
+import { SITE_DESCRIPTION, SITE_URL } from '@/lib/site';
+
 export default function JsonLd() {
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'Person',
     name: 'Felix Ferdinand',
-    jobTitle: 'Frontend Engineer',
-    description:
-      'Frontend Engineer specializing in React.js, TypeScript, and modern web development. Experienced in building scalable web applications, REST API integration, and full-stack software development.',
-    url: 'https://felixferdinand.vercel.app',
+    jobTitle: "Software Engineer & AI Master's Student",
+    description: SITE_DESCRIPTION,
+    url: SITE_URL,
+    email: 'mailto:felixfdnd@gmail.com',
+    worksFor: {
+      '@type': 'Organization',
+      name: 'PT Ganda Visi Jayatama',
+    },
+    alumniOf: [
+      {
+        '@type': 'CollegeOrUniversity',
+        name: 'National Dong Hwa University',
+      },
+      {
+        '@type': 'CollegeOrUniversity',
+        name: 'Universitas Multimedia Nusantara',
+      },
+    ],
     sameAs: [
       'https://www.linkedin.com/in/felix-frdnnd/',
       'https://github.com/FelixFer',
       'https://www.instagram.com/felferdinand/',
     ],
     knowsAbout: [
-      'React.js',
+      'React',
       'Next.js',
       'TypeScript',
       'JavaScript',
       'Redux',
       'Tailwind CSS',
       'SCSS',
-      'Responsive Web Design',
-      'Frontend Development',
-      'Web Performance Optimization',
-      'REST API Integration',
       'Node.js',
       'Express.js',
       'PostgreSQL',
-      'Sequelize',
-      'Git',
+      'MySQL',
+      'Information Retrieval',
+      'Retrieval-Augmented Generation',
       'Software Engineering',
     ],
   };
 
   return (
     <script
-      type='application/ld+json'
+      type="application/ld+json"
       dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
     />
   );

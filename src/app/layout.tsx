@@ -2,67 +2,63 @@ import '@/styles/globals.scss';
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import JsonLd from '@/layout/JsonLd';
+import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from '@/lib/site';
 
+// Inter chosen for clean tabular numerals and legibility across dense technical timelines
 const inter = Inter({ subsets: ['latin'] });
 
-const baseUrl = 'https://felixferdinand.vercel.app';
-
 export const metadata: Metadata = {
-  metadataBase: new URL(baseUrl),
+  metadataBase: new URL(SITE_URL),
+  alternates: {
+    canonical: '/',
+  },
   title: {
-    default: 'Felix Ferdinand — Frontend Engineer',
+    default: SITE_TITLE,
     template: '%s | Felix Ferdinand',
   },
-  description:
-    'Felix Ferdinand — Frontend Engineer specializing in React.js, TypeScript, and scalable web applications. View my projects, experience, and skills.',
+  description: SITE_DESCRIPTION,
   keywords: [
     'Felix Ferdinand',
+    'Software Engineer',
     'Frontend Engineer',
-    'React.js',
-    'TypeScript',
-    'Redux',
+    'AI Master Student',
+    'National Dong Hwa University',
+    'Information Retrieval',
+    'RAG',
+    'React',
     'Next.js',
+    'TypeScript',
     'Tailwind CSS',
     'Portfolio',
-    'Web Developer',
-    'Indonesia',
-    'UMN',
   ],
-  authors: [{ name: 'Felix Ferdinand', url: baseUrl }],
+  authors: [{ name: 'Felix Ferdinand', url: SITE_URL }],
   creator: 'Felix Ferdinand',
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: baseUrl,
-    siteName: 'Felix Ferdinand Portfolio',
-    title: 'Felix Ferdinand — Frontend Engineer',
-    description:
-      'Felix Ferdinand — Frontend Engineer specializing in React.js, TypeScript, and scalable web applications.',
+    url: SITE_URL,
+    siteName: 'Felix Ferdinand',
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     images: [
       {
-        url: `${baseUrl}/og.png`,
+        url: '/og.png',
         width: 1200,
         height: 630,
-        alt: 'Felix Ferdinand — Frontend Engineer',
+        alt: SITE_TITLE,
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Felix Ferdinand — Frontend Engineer',
-    description:
-      'Felix Ferdinand — Frontend Engineer specializing in React.js, TypeScript, and scalable web applications.',
-    images: [`${baseUrl}/og.png`],
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: ['/og.png'],
   },
   robots: {
     index: true,
     follow: true,
     googleBot: { index: true, follow: true, 'max-image-preview': 'large' },
-  },
-  icons: {
-    icon: '/favicon.ico',
-    shortcut: '/favicon.ico',
-    apple: '/apple-touch-icon.png',
   },
 };
 
