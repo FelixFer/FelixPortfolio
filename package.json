@@ -1,5 +1,5 @@
 {
-  "name": "felix-portofolio",
+  "name": "felix-portfolio",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -9,22 +9,24 @@
     "lint": "next lint"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=20.9.0"
   },
   "dependencies": {
+    "next": "^15.5.19",
+    "react": "18.2.0",
+    "react-dom": "18.2.0",
+    "react-icons": "^4.10.1",
+    "sharp": "^0.35.0"
+  },
+  "devDependencies": {
     "@types/node": "20.4.2",
     "@types/react": "18.2.15",
     "@types/react-dom": "18.2.7",
     "autoprefixer": "10.4.14",
     "eslint": "8.45.0",
     "eslint-config-next": "^15.5.19",
-    "next": "^15.5.19",
     "postcss": "8.4.26",
-    "react": "18.2.0",
-    "react-dom": "18.2.0",
-    "react-icons": "^4.10.1",
     "sass": "^1.100.0",
-    "sharp": "^0.35.0",
     "tailwindcss": "3.3.3",
     "typescript": "5.1.6"
   }
