@@ -31,11 +31,16 @@ export interface ProjectSlide {
   alt: string;
 }
 
+export type ProjectDomain = 'Web' | 'Mobile' | 'AI & ML';
+
+export const PROJECT_DOMAINS: readonly ProjectDomain[] = ['Web', 'Mobile', 'AI & ML'] as const;
+
 export interface Project {
   title: string;
   year: string;
   madeAt: string;
   category: string;
+  domains: ProjectDomain[];
   featured: boolean;
   description: string;
   tech: string[];
@@ -53,6 +58,7 @@ export const projects: Project[] = [
     year: '2026',
     madeAt: 'National Dong Hwa University',
     category: 'Academic Lab Project',
+    domains: ['Web'],
     featured: false,
     description:
       'Academic lab website for iVector Lab (CSIE, National Dong Hwa University) pairing a minimalist research layout with pixel-art illustrations, a walkable virtual lab with interactive puzzles, and a protected CMS dashboard.',
@@ -65,6 +71,7 @@ export const projects: Project[] = [
     year: '2026',
     madeAt: 'Personal Project',
     category: 'Personal Project',
+    domains: ['Web'],
     featured: false,
     description:
       'A lightweight, account-free note-taking web app with a warm paper-notebook feel, key-based access, Tiptap rich text editing, optional PIN lock, burn-on-read TTL, QR sharing, and client-side Markdown/HTML export.',
@@ -78,6 +85,7 @@ export const projects: Project[] = [
     year: '2026',
     madeAt: 'Personal Project',
     category: 'Personal Project',
+    domains: ['Web'],
     featured: true,
     description:
       'An interactive pixel-art study room for book lovers. Click around the room to browse shelves, organize reading statuses on a drag-and-drop Kanban board, log notes and ratings, and toggle between day and night views.',
@@ -94,6 +102,7 @@ export const projects: Project[] = [
     year: '2026',
     madeAt: 'Personal Project',
     category: 'Personal Project',
+    domains: ['Web'],
     featured: false,
     description:
       'A playful interactive hub where personal web experiments and side projects live together in one miniature world.',
@@ -107,6 +116,7 @@ export const projects: Project[] = [
     year: '2023',
     madeAt: 'Universitas Multimedia Nusantara',
     category: 'Thesis Project',
+    domains: ['Mobile', 'AI & ML'],
     featured: true,
     description:
       'My undergraduate thesis app: draw a Korean Hangul syllable on screen to get the top predicted characters with romanized pronunciation and confidence scores, powered by a Convolutional Neural Network served via Flask to an Expo mobile client.',
@@ -135,6 +145,7 @@ export const projects: Project[] = [
     year: '2022',
     madeAt: 'PT Central Artificial Intelligence',
     category: 'Internship Project',
+    domains: ['Mobile', 'AI & ML'],
     featured: true,
     description:
       'A mobile app that scans financial and identity documents (invoices, receipts, and ID cards) and converts them into editable text using Optical Character Recognition (OCR). Built the React Native interface from Figma designs during my internship.',
@@ -159,6 +170,7 @@ export const projects: Project[] = [
     year: '2022',
     madeAt: 'Universitas Multimedia Nusantara',
     category: 'Group Project · Android',
+    domains: ['Mobile'],
     featured: true,
     description:
       'An Android app published on Google Play for discovering and sharing home-cooked dishes, featuring keyword search, recipe categories, step-by-step instructions, and user recipe uploads backed by Firebase.',
@@ -174,6 +186,7 @@ export const projects: Project[] = [
     year: '2022',
     madeAt: 'Universitas Multimedia Nusantara',
     category: 'Group Project',
+    domains: ['Web', 'Mobile'],
     featured: false,
     description:
       'A community web app for voice-acting enthusiasts to upload audio clips, search recordings by artist or voice type, and listen in a built-in player powered by Ionic React and Firebase.',
@@ -190,6 +203,7 @@ export const projects: Project[] = [
     year: '2022',
     madeAt: 'Universitas Multimedia Nusantara',
     category: 'Course Project',
+    domains: ['Mobile'],
     featured: false,
     description:
       'A mobile match-list prototype ("Gebet" is Indonesian slang for crush) where users browse profiles, shortlist favorites, and switch between light and dark themes.',
@@ -212,6 +226,7 @@ export const projects: Project[] = [
     year: '2022',
     madeAt: 'Universitas Multimedia Nusantara',
     category: 'Group Project',
+    domains: ['Web'],
     featured: false,
     description:
       'An online food-ordering storefront built in pure PHP and MySQL (no framework), paired with an admin dashboard for managing transactions and restocking inventory.',
@@ -233,6 +248,7 @@ export const projects: Project[] = [
     year: '2021',
     madeAt: 'Universitas Multimedia Nusantara',
     category: 'Group Project',
+    domains: ['Web'],
     featured: false,
     description:
       'A lightweight web app for looking up live weather conditions and forecasts by city name around the world.',
