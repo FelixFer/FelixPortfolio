@@ -1,11 +1,13 @@
-// ─── Color tokens ──────────────────────────────────────────────────────────
+// Color tokens
 $color-teal:             #5eead4;
 $color-teal-dark:        #1c615b;
-$color-scrollbar-track:  #4c4478;
-$color-scrollbar-thumb:  $color-teal;
+$color-text-primary:     #e2e8f0; // slate-200
+$color-text-secondary:   #94a3b8; // slate-400 (WCAG AA >= 6.24:1 on #1e1b4b..#020617)
+$color-scrollbar-track:  #0f172a; // slate-900
+$color-scrollbar-thumb:  #334155; // slate-700
+$color-scrollbar-hover:  #475569; // slate-600
 
-// ─── Timing ────────────────────────────────────────────────────────────────
-$duration-fast:   150ms;
-$duration-std:    300ms;
-$duration-slow:   500ms;
+// Timing
+$duration-std:    250ms;
+$duration-slow:   450ms;
 $ease-out:        cubic-bezier(0.16, 1, 0.3, 1);

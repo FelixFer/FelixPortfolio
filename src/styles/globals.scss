@@ -1,4 +1,3 @@
-// @use must come first before any CSS
 @use 'variables' as *;
 @use 'base';
 
@@ -6,19 +5,48 @@
 @tailwind components;
 @tailwind utilities;
 
-// ─── Global layer overrides ────────────────────────────────────────────────
 @layer base {
-  html { @apply scroll-smooth; }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      @apply scroll-smooth;
+    }
+  }
+
+  body {
+    @apply bg-slate-950 text-slate-400 antialiased;
+  }
+
+  // Restore pointer affordance across native controls after Tailwind preflight
+  a[href],
+  button:not(:disabled),
+  summary,
+  [role='button']:not([aria-disabled='true']) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [aria-disabled='true'] {
+    cursor: not-allowed;
+  }
 }
 
 @layer components {
-  // Shared card hover — used by ExperienceCard and ProjectCard
+  // Translucent card hover surface separating interactive project cards from canvas
   .card-hover {
-    @apply transition-all lg:p-5 lg:border lg:border-transparent lg:hover:bg-indigo-950 lg:hover:rounded-md;
+    @apply relative rounded-md transition-[background-color,box-shadow,opacity] duration-200
+           lg:p-5 lg:hover:bg-slate-800/40
+           lg:hover:shadow-[inset_0_1px_0_0_rgba(148,163,184,0.1)]
+           lg:hover:drop-shadow-lg;
   }
 
-  // Mobile section sticky header
+  // Solid sticky heading on mobile; visually hidden on desktop to preserve <main> h2 outline
   .section-nav {
-    @apply sticky top-0 drop-shadow backdrop-blur-3xl px-5 z-50 lg:hidden;
+    @apply sticky top-0 z-20 -mx-6 mb-6 bg-slate-950/95 px-6 py-4
+           border-b border-slate-800/70 md:-mx-12 md:px-12 lg:sr-only;
+  }
+
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-300
+           focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950;
   }
 }

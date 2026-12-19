@@ -4,7 +4,7 @@ interface TechBadgeProps {
 
 export default function TechBadge({ label }: TechBadgeProps) {
   return (
-    <li className="rounded-xl bg-cyan-950 px-2 py-1 text-teal-400 font-bold text-[10px]">
+    <li className="rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium leading-5 text-teal-300">
       {label}
     </li>
   );

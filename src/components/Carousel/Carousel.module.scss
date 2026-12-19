@@ -1,91 +1,129 @@
 @use '../../styles/variables' as *;
 
-// ─── Outer shell ──────────────────────────────────────────────────────────
 .outer {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 0.75rem;
 }
 
-// ─── Arrow + viewport row ─────────────────────────────────────────────────
 .row {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 0.5rem;
+
+  @media (min-width: 640px) {
+    gap: 0.75rem;
+  }
 }
 
-// ─── Scrolling viewport (clips the track) ─────────────────────────────────
 .viewport {
   flex: 1;
+  min-width: 0;
   overflow: hidden;
-  border-radius: 8px;
+  border-radius: 0.5rem;
+  background-color: rgba(2, 6, 23, 0.45);
 }
 
 .track {
   display: flex;
-  transition: transform $duration-slow ease-out;
+  transition: transform $duration-slow $ease-out;
 }
 
-// ─── Individual slide wrapper ─────────────────────────────────────────────
-// Constrains whatever image is inside: never wider than the viewport,
-// never taller than 450 px — aspect ratio always preserved.
 .slide {
-  min-width: 100%;
+  flex: 0 0 100%;
+  width: 100%;
+  box-sizing: border-box;
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: rgba(0, 0, 0, 0.15);
+  padding: 0.25rem;
 
   img {
     display: block;
     max-width: 100%;
-    max-height: 450px;
+    max-height: 62vh;
     width: auto;
     height: auto;
-    border-radius: 6px;
+    border-radius: 0.375rem;
+    object-fit: contain;
   }
 }
 
-// ─── Navigation buttons (outside the image) ───────────────────────────────
 .navBtn {
   flex-shrink: 0;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background-color: rgba(79, 70, 229, 0.35); // indigo-600 tinted
-  color: #e0e7ff;                              // indigo-100
-  display: flex;
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  background-color: rgba(148, 163, 184, 0.16);
+  color: #e2e8f0;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: background-color $duration-std;
+  transition: background-color $duration-std, color $duration-std;
 
   &:hover {
-    background-color: rgba(79, 70, 229, 0.65);
+    background-color: rgba(94, 234, 212, 0.22);
+    color: #5eead4;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #5eead4;
+    outline-offset: 2px;
   }
 }
 
-// ─── Dot indicators (below the image) ────────────────────────────────────
+.footerBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.counter {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #94a3b8;
+}
+
 .dots {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 6px;
+  gap: 2px;
 }
 
-.dot {
-  height: 7px;
-  width: 7px;
+.dotBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  min-height: 28px;
+  padding: 4px;
   border-radius: 9999px;
-  background-color: rgba(255, 255, 255, 0.25);
   cursor: pointer;
-  transition: all $duration-std;
 
-  &.active {
-    width: 20px;
-    background-color: #818cf8; // indigo-400
+  &:focus-visible {
+    outline: 2px solid #5eead4;
+    outline-offset: 1px;
   }
 
-  &:hover:not(.active) {
-    background-color: rgba(255, 255, 255, 0.5);
+  &:hover .dotPip:not(.active) {
+    background-color: rgba(226, 232, 240, 0.75);
+  }
+}
+
+.dotPip {
+  display: block;
+  height: 8px;
+  width: 8px;
+  border-radius: 9999px;
+  background-color: rgba(226, 232, 240, 0.45); // >= 3:1 non-text contrast on #020617/#1e1b4b
+  transition: width $duration-std $ease-out, background-color $duration-std;
+
+  &.active {
+    width: 22px;
+    background-color: $color-teal;
   }
 }

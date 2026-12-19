@@ -1,16 +1,41 @@
 @use 'variables' as *;
 
-// ─── Scrollbar ─────────────────────────────────────────────────────────────
-*::-webkit-scrollbar       { width: 12px; }
-*::-webkit-scrollbar-track { background: $color-scrollbar-track; }
-*::-webkit-scrollbar-thumb {
-  background-color: $color-scrollbar-thumb;
-  border-radius: 14px;
-  border: 3px solid $color-scrollbar-track;
+// Subtle slate scrollbar
+*::-webkit-scrollbar {
+  width: 10px;
 }
 
-// ─── Text selection ────────────────────────────────────────────────────────
+*::-webkit-scrollbar-track {
+  background: $color-scrollbar-track;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: $color-scrollbar-thumb;
+  border-radius: 9999px;
+  border: 2px solid $color-scrollbar-track;
+
+  &:hover {
+    background-color: $color-scrollbar-hover;
+  }
+}
+
+// Text selection
 ::selection {
   background: $color-teal;
   color: $color-teal-dark;
+}
+
+// Respect user motion preferences
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
