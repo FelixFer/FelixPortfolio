@@ -1,6 +1,6 @@
-# Felix Ferdinand — Portfolio
+# Felix Ferdinand | Portfolio
 
-Personal portfolio website for **Felix Ferdinand**, Frontend Engineer. Built with Next.js 15, TypeScript, Tailwind CSS, and SCSS Modules.
+Personal portfolio website for **Felix Ferdinand**, Software Engineer and AI Master's Student at National Dong Hwa University. Built with Next.js 15 (App Router), TypeScript, Tailwind CSS, and SCSS Modules.
 
 [![Live](https://img.shields.io/badge/Live-felixferdinand.vercel.app-00b4d8?style=flat-square&logo=vercel)](https://felixferdinand.vercel.app)
 [![Next.js](https://img.shields.io/badge/Next.js-15-black?style=flat-square&logo=next.js)](https://nextjs.org)
@@ -16,70 +16,57 @@ Personal portfolio website for **Felix Ferdinand**, Frontend Engineer. Built wit
 | Framework | Next.js 15 (App Router) |
 | Language | TypeScript |
 | Styling | Tailwind CSS + SCSS Modules |
-| HTTP Client | Axios |
 | Icons | react-icons |
-| Font | Inter (Google Fonts via `next/font`) |
+| Font | Inter (self-hosted via `next/font`) |
 | Deployment | Vercel |
-| Container | Docker (multi-stage build) |
+| Container | Docker (multi-stage standalone build) |
 
 ---
 
 ## Features
 
-- **Responsive layout** — two-column desktop, single-column mobile with sticky section headers
-- **Smooth scroll navigation** — sidebar links highlight based on scroll position
-- **Project modals** — click any project thumbnail to open a full-screen image carousel
-- **SEO optimised** — full Open Graph, Twitter Card, JSON-LD structured data, sitemap, robots.txt
-- **Pokédex easter egg** — click the name in the sidebar to browse all 151 Gen 1 Pokémon (data from PokéAPI)
-- **SCSS Modules** — each feature owns scoped styles; global tokens shared via `_variables.scss`
-- **Docker ready** — multi-stage Dockerfile with non-root user and standalone Next.js output
+- **Responsive split-screen layout**: sticky desktop masthead with constrained `max-w-screen-xl` shell, reflowing cleanly down to 320px phones with labeled bottom navigation.
+- **LinkedIn-style grouped work timeline**: multi-role progression at the same company connected with a vertical timeline rail, plus a separate Campus & Organizations section.
+- **Featured projects + `/archive` route**: curated homepage highlights with accessible screenshot gallery modals (keyboard + swipe support) and a full archive table of all projects.
+- **Print-ready `/resume` page**: web-accessible resume with one-click Print / Save as PDF.
+- **SEO & Accessibility**: Open Graph card, Twitter Card, Schema.org Person JSON-LD, sitemap, robots.txt, skip link, keyboard focus rings, and `prefers-reduced-motion` support.
+- **Pokédex easter egg**: click the name in the sidebar to browse all 151 Gen 1 Pokémon (data from PokéAPI).
 
 ---
 
 ## Project Structure
 
-```
+```text
 src/
-├── app/                    # Next.js App Router — routing only
-│   ├── layout.tsx          # Root layout, metadata, JSON-LD injection
-│   ├── page.tsx            # Home page — composes all sections
-│   ├── robots.ts           # Auto-generated robots.txt
-│   └── sitemap.ts          # Auto-generated sitemap.xml
-│
-├── components/             # Generic reusable UI primitives
-│   ├── Carousel/           # Image carousel with dot indicators
-│   ├── Modal/              # Overlay modal with scale animation
-│   └── TechBadge/          # Pill badge for tech stack labels
-│
-├── features/               # Domain-specific feature modules
+├── app/                      # Next.js App Router pages and metadata routes
+│   ├── layout.tsx            # Root layout, metadata, JSON-LD injection
+│   ├── page.tsx              # Home page (Server Component)
+│   ├── archive/page.tsx      # Full project archive table
+│   ├── resume/page.tsx       # Print-ready resume page
+│   ├── robots.ts             # robots.txt route
+│   └── sitemap.ts            # sitemap.xml route
+├── assets/img/               # Statically imported project screenshots
+├── components/               # Reusable UI primitives
+│   ├── Carousel/             # Accessible keyboard & swipe image carousel
+│   ├── CursorSpotlight/      # rAF CSS-variable desktop pointer spotlight
+│   ├── Modal/                # Portal dialog with focus trap & Escape close
+│   └── TechBadge/            # Technology pill badge
+├── data/                     # Static structured content
+│   ├── experience.ts
+│   ├── organizations.ts
+│   └── projects.ts
+├── features/                 # Domain-specific sections
 │   ├── about/
 │   ├── experience/
+│   ├── organizations/
 │   ├── projects/
-│   └── pokedex/            # Easter egg — Gen 1 Pokédex (PokéAPI)
-│
-├── layout/                 # Page-shell components
-│   ├── Sidebar/
-│   ├── Footer/
-│   ├── MobileNav/
-│   ├── GoToTop/
-│   ├── SocialIcons/
-│   └── JsonLd.tsx          # Schema.org Person structured data
-│
-├── data/                   # Static content (no API calls)
-│   ├── experience.ts       # Work history entries
-│   └── projects.ts         # Project entries with images and metadata
-│
-├── types/                  # TypeScript type definitions
-│   └── pokemon.ts
-│
-├── utils/                  # Utility constants and helpers
-│   ├── social.ts           # Social link definitions with icons
-│   └── typeColors.ts       # Pokémon type → color map
-│
-└── styles/                 # Global SCSS
-    ├── globals.scss        # Entry: Tailwind directives + shared layers
-    ├── _variables.scss     # Design tokens ($color-teal, $duration-*)
-    └── _base.scss          # Scrollbar, text selection (uses variables)
+│   ├── pokedex/              # Gen 1 Pokédex easter egg
+│   └── resume/
+├── layout/                   # Page-shell components (PortfolioShell, Sidebar, MobileNav, Footer, GoToTop, SocialIcons, JsonLd)
+├── lib/site.ts               # Shared site URL and metadata constants
+├── styles/                   # Global SCSS entry, variables, base rules
+├── types/pokemon.ts          # PokéAPI TypeScript types
+└── utils/                    # Social links and Pokédex type color map
 ```
 
 ---
@@ -88,7 +75,7 @@ src/
 
 ### Prerequisites
 
-- Node.js 18+
+- Node.js 20.9+
 - npm
 
 ### Install & run
@@ -112,43 +99,21 @@ npm start
 ## Docker
 
 ```bash
-# Build and run
 docker compose up --build
-
-# Or manually
-docker build -t felix-portfolio .
-docker run -p 3000:3000 felix-portfolio
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
 
 ---
 
-## Styling Approach
-
-Styles use a **Tailwind + SCSS hybrid**:
-
-- **Tailwind** — responsive layout, spacing, colors, and one-off utilities
-- **SCSS Modules** — component-scoped styles for animations, pseudo-elements, and state transitions
-- **`_variables.scss`** — shared design tokens (`$color-teal`, `$duration-std`, `$ease-out`, etc.) imported into every module via `@use`
-- **`globals.scss`** — global layers (`.card-hover`, `.section-nav`) shared between multiple features
-
----
-
 ## Adding Content
 
-**New experience entry** — edit [`src/data/experience.ts`](src/data/experience.ts) and add an object to the `experiences` array.
-
-**New project** — add images to `public/img/`, import them in [`src/data/projects.ts`](src/data/projects.ts), and add an entry to the `projects` array. Set `slides` for a modal carousel, or `href` for an external link.
-
----
-
-## Deployment
-
-Deployed automatically to **Vercel** on every push to `main`. No additional configuration required.
+- **Work experience**: edit [`src/data/experience.ts`](src/data/experience.ts). Add multiple entries to `roles` inside one `ExperienceGroup` to display a vertical company timeline.
+- **Campus & organizations**: edit [`src/data/organizations.ts`](src/data/organizations.ts).
+- **Projects**: add screenshots to `src/assets/img/`, import them in [`src/data/projects.ts`](src/data/projects.ts), and set `featured: true` to display on the homepage (all entries appear on `/archive`).
 
 ---
 
 ## License
 
-[MIT](LICENSE) — feel free to use this as a template for your own portfolio.
+[MIT](LICENSE)
