@@ -64,7 +64,7 @@ export default function ExperienceCard({ group }: ExperienceCardProps) {
       <p className={styles.period}>{single.period}</p>
       <div className="mt-1 sm:mt-0">
         <h3 className={styles.companyTitle}>
-          {single.role} · <span className="text-slate-300">{company}</span>
+          {single.role} · <span className="text-[var(--text-primary)]">{company}</span>
         </h3>
         <p className={styles.roleMeta}>{single.type}</p>
 
