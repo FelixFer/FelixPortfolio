@@ -2,12 +2,26 @@ import { social } from '@/utils/social';
 
 export default function SocialIcons() {
   return (
-    <div className="justify-center lg:justify-start flex flex-row gap-3 text-3xl text-slate-400 mt-5 mb-20 lg:mt-auto">
-      {social.map(({ link, logo: Icon, label }) => (
-        <a key={label} href={link} target="_blank" rel="noopener noreferrer" aria-label={label}>
-          <Icon className="cursor-pointer transition-all hover:text-slate-50 hover:animate-pulse hover:scale-105" />
-        </a>
-      ))}
-    </div>
+    <ul
+      aria-label="Social links"
+      className="mt-6 flex flex-row items-center gap-1 text-2xl text-slate-400 lg:mt-8"
+    >
+      {social.map(({ link, logo: Icon, label }) => {
+        const isExternal = link.startsWith('http');
+        return (
+          <li key={label}>
+            <a
+              href={link}
+              {...(isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+              aria-label={label}
+              title={label}
+              className="inline-flex h-11 w-11 items-center justify-center rounded-md text-slate-400 transition-colors duration-200 hover:text-teal-300 focus-ring"
+            >
+              <Icon aria-hidden="true" />
+            </a>
+          </li>
+        );
+      })}
+    </ul>
   );
 }

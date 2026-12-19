@@ -7,35 +7,37 @@ export default function GoToTop() {
 
   useEffect(() => {
     const toggleVisibility = () => {
-      if (window.scrollY > 300) {
-        setIsVisible(true);
-      } else {
-        setIsVisible(false);
-      }
+      setIsVisible(window.scrollY > 300);
     };
 
-    window.addEventListener('scroll', toggleVisibility);
+    toggleVisibility();
+    window.addEventListener('scroll', toggleVisibility, { passive: true });
     return () => window.removeEventListener('scroll', toggleVisibility);
   }, []);
 
   const scrollToTop = () => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     window.scrollTo({
       top: 0,
-      behavior: 'smooth',
+      behavior: prefersReduced ? 'auto' : 'smooth',
     });
   };
 
   return (
     <div
-      className={`fixed bottom-24 right-5 z-50 transition-opacity duration-300 lg:bottom-10 lg:right-10 ${isVisible ? 'opacity-100' : 'opacity-0 pointer-events-none'
-        }`}
+      className={`fixed bottom-24 right-4 z-40 transition-opacity duration-300 lg:bottom-8 lg:right-8 ${
+        isVisible ? 'opacity-100 visible' : 'opacity-0 invisible pointer-events-none'
+      }`}
+      aria-hidden={!isVisible}
     >
       <button
+        type="button"
         onClick={scrollToTop}
-        className="bg-teal-500/20 hover:bg-teal-500/30 backdrop-blur-sm text-teal-300 p-3 rounded-full shadow-lg transition-all hover:scale-110 active:scale-95 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-2 border border-teal-400/20"
-        aria-label="Go to top"
+        tabIndex={isVisible ? 0 : -1}
+        className="flex h-11 w-11 items-center justify-center rounded-full border border-teal-400/25 bg-slate-900 text-teal-300 shadow-lg transition-[background-color,transform] duration-200 hover:bg-teal-500/25 hover:scale-105 active:scale-95 focus-ring"
+        aria-label="Back to top"
       >
-        <FaArrowUp size={20} />
+        <FaArrowUp size={18} aria-hidden="true" />
       </button>
     </div>
   );
